@@ -1,8 +1,7 @@
 from rest_framework import viewsets
 from .models import Feria, Stand
 from .serializers import FeriaSerializer, StandSerializer
-import os
-from django.http import JsonResponse
+
 
 class FeriaViewSet(viewsets.ModelViewSet):
     queryset = Feria.objects.all()
@@ -30,10 +29,3 @@ def debug_env(request):
     })
     
     
-def debug_env(request):
-    return JsonResponse({
-        'DATABASE_URL_existe': bool(os.environ.get('DATABASE_URL')),
-        'DATABASE_URL_valor': os.environ.get('DATABASE_URL', 'NO EXISTE')[:30] + '...' if os.environ.get('DATABASE_URL') else 'NO EXISTE',
-        'DEBUG': os.environ.get('DEBUG', 'NO EXISTE'),
-        'todas_las_vars': sorted([k for k in os.environ.keys() if 'MYSQL' in k or 'DATABASE' in k]),
-    })
