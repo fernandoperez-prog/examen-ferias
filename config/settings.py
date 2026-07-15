@@ -4,14 +4,13 @@ Configuración del proyecto - Sistema de Gestión de Ferias de Emprendimiento
 import os
 from pathlib import Path
 import dj_database_url
-from decouple import config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = config('SECRET_KEY', default='django-insecure-cambia-esta-clave-en-produccion')
-DEBUG = config('DEBUG', default=True, cast=bool)
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-cambia-esta-clave-en-produccion')
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = ['*']  # Para el examen; en un proyecto real se restringe
+ALLOWED_HOSTS = ['*']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -41,7 +40,7 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
     'http://localhost:3000',
-    config('FRONTEND_URL', default='http://localhost:5173'),
+    os.environ.get('FRONTEND_URL', 'http://localhost:5173'),
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -64,9 +63,11 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 # Base de datos: usa DATABASE_URL si existe (Railway), si no usa MySQL local (XAMPP)
-if config('DATABASE_URL', default=''):
+DATABASE_URL = os.environ.get('DATABASE_URL', '')
+
+if DATABASE_URL:
     DATABASES = {
-        'default': dj_database_url.config(default=config('DATABASE_URL'))
+        'default': dj_database_url.config(default=DATABASE_URL, conn_max_age=600)
     }
 else:
     DATABASES = {
