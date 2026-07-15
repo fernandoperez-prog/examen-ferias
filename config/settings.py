@@ -70,6 +70,9 @@ print(f"DATABASE_URL existe: {bool(DATABASE_URL)}")
 print(f"DEBUG env: {os.environ.get('DEBUG', 'NO EXISTE')}")
 print(f"Todas las vars con MYSQL o DATABASE: {[k for k in os.environ.keys() if 'MYSQL' in k or 'DATABASE' in k]}")
 print("=" * 50)
+print(f"DATABASE_URL primeros 15 caracteres: {DATABASE_URL[:15]}")
+print(f"DATABASE_URL longitud total: {len(DATABASE_URL)}")
+
 
 if DATABASE_URL:
     DATABASES = {
